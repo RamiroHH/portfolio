@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #08090d;
+  --color-surface: #10121a;
+  --color-surface-2: #161924;
+  --color-line: #232736;
+  --color-ink: #eceef4;
+  --color-muted: #8a90a5;
+  --color-accent: #ff5a3c;
+  --color-blueprint: #4da3ff;
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--color-accent); color: #fff; }
+
+/* Fondo tipo plano técnico */
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(77, 163, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77, 163, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ---------- Motor de construcción ---------- */
+/* Cada bloque con data-build arranca invisible y lo "construye" un cursor */
+.engine-on [data-build] {
+  opacity: 0;
+  transform: translateY(8px) scale(0.985);
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.engine-on [data-build].drafting {
+  opacity: 0.18;
+  transform: none;
+  filter: grayscale(1);
+}
+.engine-on [data-build].built {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.wire {
+  position: absolute;
+  border: 1px solid var(--color-blueprint);
+  background: rgba(77, 163, 255, 0.06);
+  pointer-events: none;
+  z-index: 40;
+}
+.wire::before, .wire::after {
+  content: "";
+  position: absolute;
+  width: 6px; height: 6px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-blueprint);
+}
+.wire::before { left: -4px; top: -4px; }
+.wire::after { right: -4px; bottom: -4px; }
+.wire-label {
+  position: absolute;
+  left: 50%; bottom: -22px;
+  transform: translateX(-50%);
+  font: 500 10px/1 var(--font-mono);
+  color: #fff;
+  background: var(--color-blueprint);
+  padding: 3px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.agent {
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 50;
+  pointer-events: none;
+  will-change: transform;
+}
+.agent svg { display: block; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
+
+.ripple {
+  position: absolute;
+  width: 26px; height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  border: 2px solid var(--color-blueprint);
+  pointer-events: none;
+  z-index: 49;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* La foto aparece en gris y "se revela" a color cuando el cursor termina de construirla */
+.engine-on [data-build] .photo { filter: grayscale(1) contrast(1.1); }
+.engine-on [data-build].built .photo { filter: none; transition: filter 1.4s ease 0.5s; }
